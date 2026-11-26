@@ -52,9 +52,38 @@ export const completeLesson = async (lessonId: string): Promise<void> => {
     await api.post(`/admin/modules/lessons/${lessonId}/complete`);
 };
 
+/** "Module 3 – …" is [3, 0]; "Module 2 Part 2 – …" is [2, 2]. Null for any other title. */
+const moduleNumber = (title: string): [number, number] | null => {
+    const match = /^\s*module\s+(\d+)(?:\s+part\s+(\d+)|\.(\d+))?\b/i.exec(title);
+    return match ? [Number(match[1]), Number(match[2] ?? match[3] ?? 0)] : null;
+};
+
+/** The badge for a module: the number in its title, or its position when the title has none. */
+export const moduleLabel = (module: Pick<Module, 'title'>, index: number): string => {
+    const number = moduleNumber(module.title);
+    if (!number) return `Module ${index + 1}`;
+    const [main, part] = number;
+    return part ? `Module ${main}.${part}` : `Module ${main}`;
+};
+
+/**
+ * New modules are appended at the end, so a later part of an earlier module would
+ * show last. When every title is numbered, follow the numbers instead.
+ */
+const sortByModuleNumber = (list: Module[]): Module[] => {
+    if (!list.every(module => moduleNumber(module.title))) return list;
+    return [...list]
+        .sort((a, b) => {
+            const [aMain, aPart] = moduleNumber(a.title)!;
+            const [bMain, bPart] = moduleNumber(b.title)!;
+            return aMain - bMain || aPart - bPart || a.order - b.order;
+        })
+        .map((module, index) => ({ ...module, order: index + 1 }));
+};
+
 export const getModulesByCourse = async (courseId: string): Promise<Module[]> => {
     const response = await api.get<Module[]>(`/admin/courses/${courseId}/modules`);
-    return response.data;
+    return sortByModuleNumber(response.data);
 };
 
 export interface QuestionOptionPayload {

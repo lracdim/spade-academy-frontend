@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Plus, PlayCircle, Clock, BookOpen, ArrowLeft, MoreVertical, Edit, Trash2, FileText } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { getModulesByCourse } from '../../api/module';
+import { getModulesByCourse, moduleLabel } from '../../api/module';
 import type { Module } from '../../api/module';
 import CreateModuleModal from '../../components/module/CreateModuleModal';
 import EditModuleModal from '../../components/module/EditModuleModal';
@@ -116,7 +116,7 @@ const AdminModulesPage: React.FC = () => {
                                 <span className={cn(
                                     "text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-md border border-white/20 bg-black text-white"
                                 )}>
-                                    Module {index + 1}
+                                    {moduleLabel(moduleItem, index)}
                                 </span>
                             </div>
 

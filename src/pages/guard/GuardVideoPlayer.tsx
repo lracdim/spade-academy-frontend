@@ -6,7 +6,7 @@ import {
     Sparkles, Award
 } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { getModulesByCourse } from '../../api/module';
+import { getModulesByCourse, moduleLabel } from '../../api/module';
 import type { Module } from '../../api/module';
 import { getCourses } from '../../api/course';
 import type { Course } from '../../api/course';
@@ -672,7 +672,7 @@ const GuardVideoPlayer: React.FC = () => {
                             return (
                                 <div key={mod.id} className="space-y-3">
                                     <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] px-2 flex items-center justify-between">
-                                        <span>Module {index + 1}</span>
+                                        <span>{moduleLabel(mod, index)}</span>
                                         {isQuizCompleted && <CheckCircle className="w-3 h-3 text-emerald-500" />}
                                     </h3>
                                     <div className="space-y-2">

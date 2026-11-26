@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Play, Pause, Maximize, PlayCircle, FileText } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { getModulesByCourse } from '../../api/module';
+import { getModulesByCourse, moduleLabel } from '../../api/module';
 import type { Module } from '../../api/module';
 import { getCourses } from '../../api/course';
 import type { Course } from '../../api/course';
@@ -256,7 +256,7 @@ const AdminVideoPlayer: React.FC = () => {
                                             </div>
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Module {index + 1} - Video</p>
+                                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{moduleLabel(mod, index)} - Video</p>
                                             <h4 className={`text-sm font-bold truncate ${isVideoActive ? 'text-[#d0a868]' : 'text-gray-900'}`}>{mod.title}</h4>
                                             <div className="flex items-center gap-2 mt-2">
                                                 <PlayCircle className="w-3.5 h-3.5 text-gray-400" />
@@ -284,7 +284,7 @@ const AdminVideoPlayer: React.FC = () => {
                                             </div>
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Module {index + 1} - Knowledge</p>
+                                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{moduleLabel(mod, index)} - Knowledge</p>
                                             <h4 className={`text-sm font-bold truncate ${isQuizActive ? 'text-[#d0a868]' : 'text-gray-900'}`}>Assessment Quiz</h4>
                                             <div className="flex items-center gap-2 mt-2">
                                                 <FileText className="w-3.5 h-3.5 text-gray-400" />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, PlayCircle, FileText, CheckCircle2, Lock, XCircle } from 'lucide-react';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { getModulesByCourse } from '../../api/module';
+import { getModulesByCourse, moduleLabel } from '../../api/module';
 import type { Module } from '../../api/module';
 import { getCourses } from '../../api/course';
 import type { Course } from '../../api/course';
@@ -201,7 +201,7 @@ const GuardCourseModules: React.FC = () => {
 
                          <div className="flex-1 space-y-2 text-center sm:text-left">
                             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Module {index + 1}</span>
+                                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{moduleLabel(module, index)}</span>
                                 {(() => {
                                     if (!isModuleUnlocked(index)) {
                                         return <span className="text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-0.5 rounded-md uppercase tracking-wide">LOCKED</span>;
